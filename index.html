@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarun Sailesh — Data & AI Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0d0d;
+  --paper: #f5f2eb;
+  --cream: #ede9df;
+  --rust: #c24b2a;
+  --rust-dim: rgba(194,75,42,0.12);
+  --slate: #3a3a48;
+  --muted: #888070;
+  --line: rgba(13,13,13,0.1);
+  --mono: 'DM Mono', monospace;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --display: 'Bebas Neue', sans-serif;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:999; pointer-events:none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* ── SIDEBAR NAV ── */
+.sidenav {
+  position:fixed; left:0; top:0; bottom:0; width:64px;
+  background:var(--ink);
+  display:flex; flex-direction:column; align-items:center;
+  padding:28px 0; z-index:100; gap:6px;
+}
+.sidenav-logo {
+  font-family:var(--display);
+  font-size:18px; color:var(--paper);
+  letter-spacing:.05em;
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  margin-bottom:24px;
+  white-space:nowrap;
+}
+.nav-dot {
+  width:32px; height:32px;
+  border-radius:50%; border:none;
+  background:transparent; cursor:pointer;
+  position:relative; display:flex; align-items:center; justify-content:center;
+  transition:all .2s;
+}
+.nav-dot::before {
+  content:'';
+  width:6px; height:6px; border-radius:50%;
+  background:rgba(245,242,235,0.3);
+  transition:all .25s;
+}
+.nav-dot:hover::before, .nav-dot.active::before {
+  background:var(--rust);
+  width:8px; height:8px;
+}
+.nav-dot .tip {
+  position:absolute; left:48px;
+  background:var(--ink); color:var(--paper);
+  font-family:var(--mono); font-size:10px;
+  padding:4px 8px; border-radius:3px;
+  white-space:nowrap; pointer-events:none;
+  opacity:0; transition:opacity .15s;
+}
+.nav-dot:hover .tip { opacity:1; }
+.nav-status {
+  margin-top:auto;
+  width:8px; height:8px; border-radius:50%;
+  background:#4ade80;
+  box-shadow: 0 0 0 3px rgba(74,222,128,0.2);
+  animation: pulse-green 2.5s infinite;
+}
+@keyframes pulse-green {
+  0%,100%{box-shadow:0 0 0 3px rgba(74,222,128,0.2)}
+  50%{box-shadow:0 0 0 6px rgba(74,222,128,0.08)}
+}
+
+/* ── MAIN LAYOUT ── */
+.content { margin-left:64px; }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 420px;
+  grid-template-rows:1fr auto;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+.hero-left {
+  padding:80px 56px 60px;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative; z-index:2;
+}
+.hero-tag {
+  font-family:var(--mono); font-size:11px;
+  color:var(--rust); letter-spacing:.15em; text-transform:uppercase;
+  margin-bottom:24px; display:flex; align-items:center; gap:10px;
+}
+.hero-tag::before {
+  content:''; display:inline-block;
+  width:28px; height:1px; background:var(--rust);
+}
+.hero-name {
+  font-family:var(--display);
+  font-size:clamp(72px, 9vw, 136px);
+  line-height:.92; letter-spacing:.01em;
+  color:var(--ink);
+  margin-bottom:28px;
+}
+.hero-name span { color:var(--rust); }
+.hero-desc {
+  font-size:16px; color:var(--slate);
+  max-width:520px; line-height:1.8;
+  margin-bottom:40px;
+}
+.hero-btns { display:flex; gap:12px; flex-wrap:wrap; }
+.btn-solid {
+  padding:13px 28px;
+  background:var(--ink); color:var(--paper);
+  font-family:var(--mono); font-size:12px;
+  letter-spacing:.06em; text-transform:uppercase;
+  border:none; cursor:pointer;
+  transition:background .2s, transform .1s;
+}
+.btn-solid:hover { background:var(--rust); transform:translateY(-1px); }
+.btn-outline {
+  padding:13px 28px;
+  background:transparent; color:var(--ink);
+  font-family:var(--mono); font-size:12px;
+  letter-spacing:.06em; text-transform:uppercase;
+  border:1.5px solid var(--ink); cursor:pointer;
+  transition:all .2s;
+}
+.btn-outline:hover { border-color:var(--rust); color:var(--rust); }
+
+.hero-right {
+  background:var(--cream);
+  border-left:1px solid var(--line);
+  padding:60px 40px;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  gap:28px;
+  position:relative;
+}
+.hero-stats-label {
+  font-family:var(--mono); font-size:10px;
+  color:var(--muted); letter-spacing:.12em; text-transform:uppercase;
+  margin-bottom:16px;
+}
+.stat-item {
+  border-top:1px solid var(--line);
+  padding:16px 0;
+  display:flex; justify-content:space-between; align-items:baseline;
+}
+.stat-item:last-child { border-bottom:1px solid var(--line); }
+.stat-num {
+  font-family:var(--display); font-size:48px;
+  color:var(--ink); line-height:1;
+}
+.stat-label {
+  font-family:var(--mono); font-size:11px;
+  color:var(--muted); text-align:right;
+}
+.hero-avail {
+  background:var(--ink); color:var(--paper);
+  padding:20px 24px;
+  font-family:var(--mono); font-size:11px;
+  display:flex; align-items:center; gap:12px;
+  margin-top:auto;
+}
+.hero-avail-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:#4ade80; flex-shrink:0;
+  animation:pulse-green 2.5s infinite;
+}
+
+/* ── BIG TICKER ── */
+.ticker-wrap {
+  overflow:hidden; background:var(--rust);
+  padding:10px 0; border-top:none;
+}
+.ticker-track {
+  display:flex; gap:48px;
+  animation: ticker 22s linear infinite;
+  width:max-content;
+}
+.ticker-item {
+  font-family:var(--display); font-size:18px;
+  color:var(--paper); letter-spacing:.08em;
+  white-space:nowrap;
+}
+.ticker-sep { color:rgba(245,242,235,0.4); }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── SECTIONS ── */
+.section { padding:96px 56px; border-bottom:1px solid var(--line); }
+.section-header {
+  display:flex; align-items:baseline; gap:20px;
+  margin-bottom:64px;
+}
+.section-num {
+  font-family:var(--mono); font-size:11px;
+  color:var(--muted); letter-spacing:.12em;
+}
+.section-title {
+  font-family:var(--display); font-size:clamp(40px,5vw,68px);
+  line-height:1; letter-spacing:.02em; color:var(--ink);
+}
+.section-line {
+  flex:1; height:1px; background:var(--line);
+  align-self:center; margin-left:16px;
+}
+
+/* ── ABOUT ── */
+.about-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:64px; align-items:start;
+}
+.about-bio {
+  font-size:17px; color:var(--slate); line-height:1.9;
+}
+.about-bio b { color:var(--ink); font-weight:500; }
+.about-bio p+p { margin-top:16px; }
+.about-chips {
+  display:flex; flex-wrap:wrap; gap:7px;
+  margin-top:28px;
+}
+.chip {
+  font-family:var(--mono); font-size:10px;
+  padding:5px 10px;
+  border:1px solid var(--line);
+  color:var(--muted); letter-spacing:.04em;
+  transition:all .15s;
+}
+.chip:hover { border-color:var(--rust); color:var(--rust); }
+.about-info { display:flex; flex-direction:column; gap:0; }
+.info-row {
+  display:flex; justify-content:space-between; align-items:baseline;
+  padding:14px 0; border-bottom:1px solid var(--line);
+}
+.info-row:first-child { border-top:1px solid var(--line); }
+.info-key { font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:.08em; }
+.info-val { font-size:14px; color:var(--ink); font-weight:500; text-align:right; }
+
+/* ── EXPERIENCE ── */
+.exp-list { display:flex; flex-direction:column; gap:0; }
+.exp-item {
+  display:grid; grid-template-columns:160px 1fr;
+  gap:40px; padding:48px 0;
+  border-top:1px solid var(--line);
+}
+.exp-item:last-child { border-bottom:1px solid var(--line); }
+.exp-meta { display:flex; flex-direction:column; gap:8px; padding-top:6px; }
+.exp-date { font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:.06em; }
+.exp-co {
+  font-family:var(--display); font-size:20px;
+  color:var(--ink); line-height:1.1;
+}
+.exp-loc { font-family:var(--mono); font-size:10px; color:var(--muted); margin-top:4px; }
+.exp-body {}
+.exp-role {
+  font-size:22px; font-weight:500; color:var(--ink);
+  margin-bottom:20px; display:flex; align-items:center; gap:12px;
+}
+.exp-role-tag {
+  font-family:var(--mono); font-size:10px;
+  padding:3px 8px; background:var(--rust-dim);
+  color:var(--rust); letter-spacing:.06em;
+}
+.exp-bullets { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.exp-bullets li {
+  font-size:14px; color:var(--slate); line-height:1.75;
+  padding-left:18px; position:relative;
+}
+.exp-bullets li::before {
+  content:'→'; position:absolute; left:0;
+  color:var(--rust); font-size:12px; top:2px;
+}
+.exp-bullets b { color:var(--ink); font-weight:500; }
+.metric { color:var(--rust); font-weight:500; font-family:var(--mono); font-size:13px; }
+
+/* ── PROJECTS ── */
+.proj-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:2px; background:var(--line);
+}
+.proj-card {
+  background:var(--paper);
+  padding:40px;
+  transition:background .2s;
+  position:relative; overflow:hidden;
+}
+.proj-card::after {
+  content:''; position:absolute;
+  left:0; bottom:0; width:0; height:2px;
+  background:var(--rust); transition:width .3s ease;
+}
+.proj-card:hover { background:var(--cream); }
+.proj-card:hover::after { width:100%; }
+.proj-card.wide { grid-column:1/-1; }
+.proj-num {
+  font-family:var(--mono); font-size:10px;
+  color:var(--muted); letter-spacing:.1em;
+  margin-bottom:16px;
+}
+.proj-title {
+  font-family:var(--display); font-size:28px;
+  color:var(--ink); line-height:1.05; margin-bottom:14px;
+}
+.proj-desc {
+  font-size:13px; color:var(--slate); line-height:1.75;
+  margin-bottom:20px;
+}
+.proj-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.ptag {
+  font-family:var(--mono); font-size:10px;
+  padding:3px 8px; background:var(--cream);
+  border:1px solid var(--line); color:var(--muted);
+}
+.proj-link {
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--mono); font-size:11px;
+  color:var(--rust); text-decoration:none;
+  margin-top:14px; letter-spacing:.04em;
+  transition:gap .15s;
+}
+.proj-link:hover { gap:10px; }
+.proj-badge {
+  position:absolute; top:24px; right:24px;
+  font-family:var(--mono); font-size:9px;
+  padding:3px 8px; background:var(--rust-dim);
+  color:var(--rust); letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+/* ── SKILLS ── */
+.skills-layout {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:2px; background:var(--line);
+}
+.skill-group {
+  background:var(--paper); padding:36px;
+}
+.skill-group-name {
+  font-family:var(--mono); font-size:10px;
+  color:var(--rust); letter-spacing:.14em; text-transform:uppercase;
+  margin-bottom:20px; display:flex; align-items:center; gap:8px;
+}
+.skill-group-name::after {
+  content:''; flex:1; height:1px; background:var(--rust-dim);
+}
+.skill-pills { display:flex; flex-wrap:wrap; gap:6px; }
+.sp {
+  font-family:var(--mono); font-size:11px;
+  padding:5px 10px; color:var(--slate);
+  border:1px solid var(--line);
+  transition:all .15s;
+}
+.sp:hover { border-color:var(--rust); color:var(--rust); background:var(--rust-dim); }
+
+/* ── EDUCATION ── */
+.edu-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line); }
+.edu-card {
+  background:var(--paper); padding:40px;
+}
+.edu-degree { font-family:var(--display); font-size:26px; color:var(--ink); line-height:1.1; margin-bottom:10px; }
+.edu-school { font-size:14px; color:var(--muted); margin-bottom:4px; }
+.edu-date { font-family:var(--mono); font-size:11px; color:var(--rust); }
+.edu-tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:18px; }
+.edu-tag { font-family:var(--mono); font-size:10px; padding:3px 8px; border:1px solid var(--line); color:var(--muted); }
+
+/* ── CERTS ── */
+.certs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line); }
+.cert-card {
+  background:var(--paper); padding:28px 32px;
+  display:flex; align-items:flex-start; gap:16px;
+  text-decoration:none; color:inherit;
+  transition:background .15s;
+}
+.cert-card:hover { background:var(--cream); }
+.cert-num { font-family:var(--display); font-size:36px; color:var(--rust); line-height:1; flex-shrink:0; }
+.cert-title { font-size:13px; font-weight:500; color:var(--ink); margin-bottom:3px; }
+.cert-issuer { font-family:var(--mono); font-size:10px; color:var(--muted); }
+
+/* ── AI SECTION ── */
+.ai-wrap { display:grid; grid-template-columns:1fr 480px; gap:64px; }
+.ai-copy {}
+.ai-copy p { font-size:16px; color:var(--slate); line-height:1.8; }
+.ai-box-outer {
+  background:var(--ink); padding:36px;
+}
+.ai-heading {
+  font-family:var(--display); font-size:22px;
+  color:var(--paper); margin-bottom:8px;
+}
+.ai-sub { font-family:var(--mono); font-size:11px; color:var(--muted); margin-bottom:20px; }
+.q-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px; }
+.qc {
+  font-family:var(--mono); font-size:10px;
+  padding:6px 12px; background:rgba(245,242,235,0.07);
+  border:1px solid rgba(245,242,235,0.12);
+  color:rgba(245,242,235,0.7);
+  cursor:pointer; letter-spacing:.04em;
+  transition:all .15s;
+}
+.qc:hover { background:var(--rust); border-color:var(--rust); color:var(--paper); }
+.ai-input-row { display:flex; gap:0; }
+.ai-input {
+  flex:1; background:rgba(245,242,235,0.06);
+  border:1px solid rgba(245,242,235,0.14);
+  border-right:none;
+  color:var(--paper); font-family:var(--mono); font-size:12px;
+  padding:11px 14px; outline:none;
+}
+.ai-input::placeholder { color:rgba(245,242,235,0.3); }
+.ai-input:focus { border-color:var(--rust); }
+.ai-send {
+  padding:11px 18px;
+  background:var(--rust); border:none; color:var(--paper);
+  font-family:var(--mono); font-size:12px; cursor:pointer;
+  transition:opacity .15s;
+}
+.ai-send:hover { opacity:.85; }
+.ai-answer {
+  display:none; margin-top:16px;
+  padding:16px; border-left:2px solid var(--rust);
+  font-size:13px; color:rgba(245,242,235,0.75);
+  line-height:1.85; font-family:var(--sans);
+}
+
+/* ── CONTACT ── */
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line); }
+.contact-block { background:var(--paper); padding:48px; }
+.contact-big {
+  font-family:var(--display); font-size:clamp(36px,5vw,64px);
+  line-height:1; margin-bottom:24px; color:var(--ink);
+}
+.contact-links { display:flex; flex-direction:column; gap:0; }
+.c-link {
+  display:flex; align-items:center; gap:14px;
+  padding:14px 0; border-bottom:1px solid var(--line);
+  font-size:14px; color:var(--slate); text-decoration:none;
+  transition:color .15s;
+}
+.c-link:first-child { border-top:1px solid var(--line); }
+.c-link:hover { color:var(--rust); }
+.c-icon {
+  font-family:var(--mono); font-size:10px;
+  width:28px; height:28px;
+  border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; color:var(--muted);
+}
+.contact-quote {
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.q-mark {
+  font-family:var(--display); font-size:120px;
+  color:var(--rust); opacity:.15; line-height:1;
+  margin-bottom:-32px;
+}
+.q-text {
+  font-size:18px; color:var(--slate);
+  line-height:1.7; font-style:italic;
+  margin-bottom:24px;
+}
+.q-attr {
+  font-family:var(--mono); font-size:11px;
+  color:var(--muted); letter-spacing:.06em;
+}
+
+/* ── FOOTER ── */
+footer {
+  background:var(--ink); color:var(--paper);
+  padding:24px 56px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--mono); font-size:11px; color:rgba(245,242,235,0.4);
+}
+
+/* ── ANIMATIONS ── */
+.reveal {
+  opacity:0; transform:translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero { grid-template-columns:1fr; }
+  .hero-right { display:none; }
+  .sidenav { display:none; }
+  .content { margin-left:0; }
+  .about-grid, .exp-item, .ai-wrap, .contact-grid { grid-template-columns:1fr; }
+  .proj-grid, .skills-layout, .certs-grid, .edu-grid { grid-template-columns:1fr; }
+  .exp-item { grid-template-columns:1fr; gap:12px; }
+  .proj-card.wide { grid-column:1; }
+  .section { padding:64px 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR NAV -->
+<nav class="sidenav">
+  <div class="sidenav-logo">TS.</div>
+  <button class="nav-dot active" onclick="go('hero')"><span class="tip">Home</span></button>
+  <button class="nav-dot" onclick="go('about')"><span class="tip">About</span></button>
+  <button class="nav-dot" onclick="go('exp')"><span class="tip">Experience</span></button>
+  <button class="nav-dot" onclick="go('proj')"><span class="tip">Projects</span></button>
+  <button class="nav-dot" onclick="go('skills')"><span class="tip">Skills</span></button>
+  <button class="nav-dot" onclick="go('edu')"><span class="tip">Education</span></button>
+  <button class="nav-dot" onclick="go('certs')"><span class="tip">Certs</span></button>
+  <button class="nav-dot" onclick="go('ai')"><span class="tip">Ask AI</span></button>
+  <button class="nav-dot" onclick="go('contact')"><span class="tip">Contact</span></button>
+  <div class="nav-status"></div>
+</nav>
+
+<div class="content">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Data &amp; AI Engineer · Redmond, WA · Open to Work</div>
+    <h1 class="hero-name">Tarun<br><span>Sailesh</span></h1>
+    <p class="hero-desc">I architect large-scale data platforms, own end-to-end ETL pipelines, and integrate AI into production systems — from Medallion-architecture data lakes to multi-agent LLM orchestration at Microsoft.</p>
+    <div class="hero-btns">
+      <button class="btn-solid" onclick="go('exp')">View Experience</button>
+      <button class="btn-outline" onclick="go('ai')">Ask Me Anything</button>
+      <button class="btn-outline" onclick="go('contact')">Get In Touch</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div>
+      <div class="hero-stats-label">At a glance</div>
+      <div class="stat-item">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Years<br>Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500<span style="font-size:28px">GB+</span></div>
+        <div class="stat-label">Daily data<br>processed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4400</div>
+        <div class="stat-label">Patent records<br>orchestrated</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Azure<br>certifications</div>
+      </div>
+    </div>
+    <div class="hero-avail">
+      <div class="hero-avail-dot"></div>
+      Actively seeking · Data & AI Engineering · USA
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">DATA ARCHITECTURE</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">ETL / ELT PIPELINES</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">AZURE DATABRICKS</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">MULTI-AGENT AI</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">DELTA LAKE</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">SLA GOVERNANCE</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">DATA MODELING</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">MCP ORCHESTRATION</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">PYSPARK</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">RESPONSIBLE AI</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">DATA ARCHITECTURE</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">ETL / ELT PIPELINES</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">AZURE DATABRICKS</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">MULTI-AGENT AI</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">DELTA LAKE</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">SLA GOVERNANCE</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">DATA MODELING</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">MCP ORCHESTRATION</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">PYSPARK</span>
+    <span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">RESPONSIBLE AI</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-bio">
+      <p>I'm a <b>Data & AI Engineer</b> with 4+ years owning the full lifecycle of enterprise data — from raw ingestion and pipeline architecture to governance, SLAs, and AI-powered analytics.</p>
+      <p>My current work at <b>Microsoft</b> sits at the intersection of data engineering and agentic AI: I designed the data architecture for a patent intelligence platform processing 4,400+ records daily, defined SLAs across all pipelines, and engineered the security model governing sensitive IP data flows.</p>
+      <p>As the founder of <b>JobPilot</b>, I built an AI-powered job intelligence platform end-to-end — scraping 200+ job boards, architecting a canonical data model, and shipping an LLM-based ATS scoring engine using Claude Sonnet.</p>
+      <div class="about-chips">
+        <span class="chip">Python</span><span class="chip">PySpark</span><span class="chip">Azure Databricks</span>
+        <span class="chip">Delta Lake</span><span class="chip">LangChain / LangGraph</span>
+        <span class="chip">Azure OpenAI</span><span class="chip">FastAPI</span><span class="chip">Power BI</span>
+        <span class="chip">MCP Architecture</span><span class="chip">Medallion Design</span>
+      </div>
+    </div>
+    <div class="about-info">
+      <div class="info-row"><span class="info-key">Location</span><span class="info-val">Redmond, WA</span></div>
+      <div class="info-row"><span class="info-key">Current</span><span class="info-val">Microsoft</span></div>
+      <div class="info-row"><span class="info-key">Education</span><span class="info-val">MS Information Systems, UNT</span></div>
+      <div class="info-row"><span class="info-key">Availability</span><span class="info-val" style="color:var(--rust)">Immediately available</span></div>
+      <div class="info-row"><span class="info-key">Open to</span><span class="info-val">Remote & On-site · USA</span></div>
+      <div class="info-row"><span class="info-key">Email</span><span class="info-val">saileshtarunv@gmail.com</span></div>
+      <div class="info-row"><span class="info-key">Certs</span><span class="info-val">AI-102 · DP-700 · AZ-204</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="exp">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-date">FEB 2026 – PRESENT</span>
+        <div class="exp-co">Microsoft</div>
+        <div class="exp-loc">Redmond, WA</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">AI & Data Engineer <span class="exp-role-tag">Current</span></div>
+        <ul class="exp-bullets">
+          <li>Owned the <b>end-to-end data architecture</b> for a patent intelligence platform processing <span class="metric">4,400+</span> records — defining schema contracts, ingestion patterns, and a JSON API data lake layer connecting SharePoint with SQL metadata.</li>
+          <li>Designed and enforced the <b>security model</b> governing access to sensitive patent IP, establishing privacy-compliant data flows between SharePoint, AI agents, and the AQX enterprise system across all 4 active workflows.</li>
+          <li>Defined <b>SLA requirements</b> for all patent data pipelines; implemented monitoring scripts tracking agent output quality, keeping error rates <span class="metric">under 2%</span> across 4,400+ cases.</li>
+          <li>Built a multi-agent ETL orchestration engine routing structured JSON through AI CoWorker agents, transforming unstructured patent documents into structured XML insights — reducing attorney review time <span class="metric">3×</span>.</li>
+          <li>Prototyped an <b>MCP server architecture</b> replacing static JSON pipelines — estimated <span class="metric">60% reduction</span> in agent configuration overhead for new workflow onboarding.</li>
+          <li>Integrated attorney review decisions back into the AI pipeline, enabling continuous model improvement — reducing repeat correction cycles by <span class="metric">~35%</span>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-date">NOV 2025 – PRESENT</span>
+        <div class="exp-co">JobPilot</div>
+        <div class="exp-loc">jobpilot.ai · Founder</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Founder & CEO</div>
+        <ul class="exp-bullets">
+          <li>Architected a full-stack <b>data aggregation platform</b> pulling live listings from <span class="metric">200+ job boards</span> via 6 API providers, with real-time deduplication, location filtering, and a unified canonical data model.</li>
+          <li>Designed an <b>ATS scoring data model</b> using Claude Sonnet evaluating resumes across five structured dimensions — producing scored, gap-analyzed outputs as a production AI data product.</li>
+          <li>Built a resume intelligence ETL pipeline that parses job descriptions, identifies skill gaps, and transforms resume content — combining structured extraction with LLM-based transformation and output validation.</li>
+          <li>Implemented adaptive PDF export selecting between layout templates based on content volume, rendered via WeasyPrint — optimizing the data-to-visualization pipeline for downstream consumption.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-date">JAN 2024 – FEB 2026</span>
+        <div class="exp-co">Unilever</div>
+        <div class="exp-loc">Data Engineer</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Data Engineer</div>
+        <ul class="exp-bullets">
+          <li>Owned the <b>Logistics Foundation Model</b> data architecture on Azure Databricks + Delta Lake — Medallion Architecture unifying 15+ supply chain sources, reducing consolidation latency <span class="metric">40%</span> across 10+ analytics consumers.</li>
+          <li>Defined and enforced <b>data quality SLAs</b> across inventory, tender, and carrier datasets using ML-based anomaly detection with schema enforcement — reducing pipeline SLA breaches <span class="metric">35%</span>.</li>
+          <li>Built high-performance ELT pipelines processing <span class="metric">500GB+</span> of daily logistics telemetry; applied Delta Lake Z-Ordering and partitioning to cut compute costs <span class="metric">25%</span> and boost batch throughput <span class="metric">40%</span>.</li>
+          <li>Deployed AI-assisted data quality monitoring via <b>Azure OpenAI</b> generating natural language root cause explanations — reducing MTTR for data incidents <span class="metric">30%</span>.</li>
+          <li>Delivered <span class="metric">8+ Power BI</span> dashboards with advanced DAX tracking carrier compliance, warehouse utilization, and last-mile delivery across 20+ logistics partners.</li>
+          <li>Built scalable ingestion modules via <b>Azure Event Hubs</b> for real-time freight streaming and ADF batch workflows processing <span class="metric">1M+ records</span> daily.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <span class="exp-date">MAY 2021 – JAN 2023</span>
+        <div class="exp-co">Wipro</div>
+        <div class="exp-loc">Hyderabad, India</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Associate Data Engineer</div>
+        <ul class="exp-bullets">
+          <li>Led migration of <span class="metric">60+ legacy ETL workloads</span> to Azure Synapse Analytics — reducing pipeline execution time <span class="metric">64%</span> (28 min → 10 min) and cutting infrastructure costs <span class="metric">30%</span>.</li>
+          <li>Built metadata-driven PySpark transformation frameworks reducing code duplication <span class="metric">40%</span> and accelerating new data source onboarding <span class="metric">50%</span>.</li>
+          <li>Implemented secure data access using managed identities with controlled ADLS Gen2 mount paths, enforcing environment isolation across Dev/Test/Prod for <span class="metric">20+ enterprise datasets</span>.</li>
+          <li>Optimized PySpark ETL workflows through advanced partitioning strategies and executor tuning — achieving <span class="metric">40%</span> runtime reduction across 15+ enterprise reporting workloads.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="proj">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="proj-grid reveal">
+
+    <div class="proj-card wide">
+      <div class="proj-badge">Active R&D</div>
+      <div class="proj-num">P — 01</div>
+      <div class="proj-title">JobPilot — AI Job Intelligence Platform</div>
+      <p class="proj-desc">Full-stack AI data product aggregating live listings from 200+ boards, running LLM-based ATS scoring across 5 structured dimensions, and shipping resume-tailoring ETL pipelines. Built solo from data architecture to UI.</p>
+      <div class="proj-tags">
+        <span class="ptag">FastAPI</span><span class="ptag">Claude Sonnet</span><span class="ptag">LangChain</span>
+        <span class="ptag">Python</span><span class="ptag">WeasyPrint</span><span class="ptag">Vector DB</span>
+      </div>
+      <a class="proj-link" href="https://jobpilot.ai" target="_blank">jobpilot.ai →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-badge">Production</div>
+      <div class="proj-num">P — 02</div>
+      <div class="proj-title">Patent Intelligence Platform</div>
+      <p class="proj-desc">End-to-end data architecture at Microsoft — JSON API data lake, MCP server orchestration, SLA monitoring, and AI agent pipelines processing 4,400+ records continuously.</p>
+      <div class="proj-tags">
+        <span class="ptag">MCP</span><span class="ptag">Azure</span><span class="ptag">SharePoint API</span>
+        <span class="ptag">Python</span><span class="ptag">SQL</span><span class="ptag">AI Agents</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">P — 03</div>
+      <div class="proj-title">Logistics Foundation Model</div>
+      <p class="proj-desc">Medallion Architecture on Azure Databricks unifying 15+ supply chain sources — WMS, TMS, vendor portals — processing 500GB+ daily with ML anomaly detection and SLA enforcement.</p>
+      <div class="proj-tags">
+        <span class="ptag">Databricks</span><span class="ptag">PySpark</span><span class="ptag">Delta Lake</span>
+        <span class="ptag">ADF</span><span class="ptag">Azure OpenAI</span><span class="ptag">Power BI</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-badge">In Testing</div>
+      <div class="proj-num">P — 04</div>
+      <div class="proj-title">Agentic Shopping Automation</div>
+      <p class="proj-desc">Multi-agent Playwright browser automation via MCP — 4 specialized sub-agents (Auth, Cart, Search, Checkout) controlled by a GPT-4o orchestrator through a ReAct reasoning loop.</p>
+      <div class="proj-tags">
+        <span class="ptag">Playwright</span><span class="ptag">MCP</span><span class="ptag">GPT-4o</span>
+        <span class="ptag">ReAct</span><span class="ptag">Python</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">P — 05</div>
+      <div class="proj-title">Healthcare Analytics — MS Fabric</div>
+      <p class="proj-desc">End-to-end Lakehouse analytics platform unifying healthcare datasets with Power BI KPI dashboards and PySpark-based ELT pipelines on Microsoft Fabric.</p>
+      <div class="proj-tags">
+        <span class="ptag">MS Fabric</span><span class="ptag">Power BI</span><span class="ptag">PySpark</span><span class="ptag">DAX</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">P — 06</div>
+      <div class="proj-title">Olympic Data — Azure ETL Pipeline</div>
+      <p class="proj-desc">Automated ETL pipeline managing large-scale Olympic datasets using Medallion strategy with Databricks Delta Lake and Synapse Analytics, surfaced in Power BI.</p>
+      <div class="proj-tags">
+        <span class="ptag">Azure Data Factory</span><span class="ptag">Databricks</span>
+        <span class="ptag">Synapse</span><span class="ptag">Power BI</span>
+      </div>
+      <a class="proj-link" href="https://github.com/vangipuraputarunsailesh" target="_blank">GitHub →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num">P — 07</div>
+      <div class="proj-title">DocuChat — RAG Knowledge Base</div>
+      <p class="proj-desc">RAG chatbot turning private document libraries into a conversational knowledge base with ChromaDB vector store and LangChain retrieval pipeline.</p>
+      <div class="proj-tags">
+        <span class="ptag">RAG</span><span class="ptag">ChromaDB</span><span class="ptag">LangChain</span><span class="ptag">Streamlit</span>
+      </div>
+      <a class="proj-link" href="https://github.com/vangipuraputarunsailesh/Docuchat-AI-project" target="_blank">GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-layout reveal">
+    <div class="skill-group">
+      <div class="skill-group-name">Languages</div>
+      <div class="skill-pills">
+        <span class="sp">Python</span><span class="sp">SQL</span><span class="sp">PySpark</span>
+        <span class="sp">Scala</span><span class="sp">JavaScript</span><span class="sp">TypeScript</span><span class="sp">Bash</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Data Architecture & Modeling</div>
+      <div class="skill-pills">
+        <span class="sp">Medallion Architecture</span><span class="sp">Delta Lake</span>
+        <span class="sp">Data Vault</span><span class="sp">Star Schema</span>
+        <span class="sp">ETL / ELT Design</span><span class="sp">SLA Management</span>
+        <span class="sp">Data Governance</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Data Engineering</div>
+      <div class="skill-pills">
+        <span class="sp">Azure Data Factory</span><span class="sp">Databricks</span>
+        <span class="sp">Apache Spark</span><span class="sp">Synapse Analytics</span>
+        <span class="sp">Apache Kafka</span><span class="sp">Azure Event Hubs</span>
+        <span class="sp">AWS Kinesis</span><span class="sp">dbt</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">AI & ML</div>
+      <div class="skill-pills">
+        <span class="sp">LangChain</span><span class="sp">LangGraph</span>
+        <span class="sp">Multi-Agent Orchestration</span><span class="sp">RAG</span>
+        <span class="sp">Prompt Engineering</span><span class="sp">MCP</span>
+        <span class="sp">Azure OpenAI</span><span class="sp">Claude</span>
+        <span class="sp">Responsible AI</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Cloud & DevOps</div>
+      <div class="skill-pills">
+        <span class="sp">Azure (OpenAI, Key Vault, DevOps)</span>
+        <span class="sp">AWS (Lambda, S3)</span>
+        <span class="sp">Docker</span><span class="sp">Kubernetes</span>
+        <span class="sp">GitHub Actions</span><span class="sp">Grafana</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Databases & BI</div>
+      <div class="skill-pills">
+        <span class="sp">PostgreSQL</span><span class="sp">SQL Server</span>
+        <span class="sp">Cosmos DB</span><span class="sp">MongoDB</span>
+        <span class="sp">Redis</span><span class="sp">ChromaDB</span>
+        <span class="sp">DynamoDB</span><span class="sp">Power BI</span><span class="sp">DAX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="edu">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid reveal">
+    <div class="edu-card">
+      <div class="edu-degree">M.S. Information Systems</div>
+      <div class="edu-school">University of North Texas — Denton, TX</div>
+      <div class="edu-date">Jan 2023 – Dec 2024</div>
+      <div class="edu-tags">
+        <span class="edu-tag">Data Structures & Algorithms</span>
+        <span class="edu-tag">DBMS</span>
+        <span class="edu-tag">Distributed Systems</span>
+        <span class="edu-tag">System Design</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">B.Tech Electronics & Communication Eng.</div>
+      <div class="edu-school">Gitam University — Hyderabad, India</div>
+      <div class="edu-date">Jun 2017 – May 2021</div>
+      <div class="edu-tags">
+        <span class="edu-tag">Digital Signal Processing</span>
+        <span class="edu-tag">Microprocessors</span>
+        <span class="edu-tag">Embedded Systems</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section" id="certs">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="certs-grid reveal">
+    <a class="cert-card" href="https://learn.microsoft.com/api/credentials/share/en-gb/tarunsaileshVangipurapu-0220/D834E3AE60D06CEE?sharingId" target="_blank">
+      <div class="cert-num">01</div>
+      <div><div class="cert-title">Azure AI Engineer Associate</div><div class="cert-issuer">Microsoft · AI-102 · Verify →</div></div>
+    </a>
+    <a class="cert-card" href="https://learn.microsoft.com/api/credentials/share/en-us/VangipurapuTarunSailesh-1298/70925A8E3C7B1D16?sharingId" target="_blank">
+      <div class="cert-num">02</div>
+      <div><div class="cert-title">Fabric Data Engineer Associate</div><div class="cert-issuer">Microsoft · DP-700 · Verify →</div></div>
+    </a>
+    <div class="cert-card">
+      <div class="cert-num">03</div>
+      <div><div class="cert-title">Azure Developer Associate</div><div class="cert-issuer">Microsoft · AZ-204</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-num">04</div>
+      <div><div class="cert-title">Data Engineer Professional</div><div class="cert-issuer">Databricks</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-num">05</div>
+      <div><div class="cert-title">AWS Cloud Practitioner</div><div class="cert-issuer">Amazon Web Services</div></div>
+    </div>
+    <a class="cert-card" href="https://www.credly.com/badges/382fb55d-925a-4a22-bcfd-b842c8c396c6/linked_in_profile" target="_blank">
+      <div class="cert-num">06</div>
+      <div><div class="cert-title">Apache Airflow 3 Fundamentals</div><div class="cert-issuer">Astronomer · Credly · Verify →</div></div>
+    </a>
+    <div class="cert-card">
+      <div class="cert-num">07</div>
+      <div><div class="cert-title">Fabric Analytics Engineer</div><div class="cert-issuer">Microsoft · DP-600</div></div>
+    </div>
+    <a class="cert-card" href="https://www.hackerrank.com/certificates/80ebcc2046b8" target="_blank">
+      <div class="cert-num">08</div>
+      <div><div class="cert-title">Advanced SQL</div><div class="cert-issuer">HackerRank · Verify →</div></div>
+    </a>
+    <div class="cert-card">
+      <div class="cert-num">09</div>
+      <div><div class="cert-title">AI-Enabled Database Solutions</div><div class="cert-issuer">Microsoft · DP-800</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ASK AI -->
+<section class="section" id="ai">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Ask AI</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="ai-wrap reveal">
+    <div class="ai-copy">
+      <p>Got questions about my experience, tech stack, or how I approach data architecture? This AI is briefed on my full background — fire away.</p>
+      <p style="margin-top:16px">Or email directly: <a href="mailto:saileshtarunv@gmail.com" style="color:var(--rust)">saileshtarunv@gmail.com</a></p>
+    </div>
+    <div class="ai-box-outer">
+      <div class="ai-heading">Recruiter Q&A</div>
+      <div class="ai-sub">// powered by profile data</div>
+      <div class="q-chips">
+        <button class="qc" onclick="ask('What is your data architecture experience?')">Data Architecture?</button>
+        <button class="qc" onclick="ask('Tell me about your AI and LLM experience')">AI / LLM exp?</button>
+        <button class="qc" onclick="ask('What data governance experience do you have?')">Governance?</button>
+        <button class="qc" onclick="ask('What makes you different from other candidates?')">Why you?</button>
+        <button class="qc" onclick="ask('What certifications do you hold?')">Certifications?</button>
+      </div>
+      <div class="ai-input-row">
+        <input class="ai-input" id="q-input" type="text" placeholder="Type a question..." onkeydown="if(event.key==='Enter')submitQ()">
+        <button class="ai-send" onclick="submitQ()">→</button>
+      </div>
+      <div class="ai-answer" id="ai-ans"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-block">
+      <div class="contact-big">Let's build<br><span style="color:var(--rust)">data</span><br>systems.</div>
+      <div class="contact-links">
+        <a class="c-link" href="mailto:saileshtarunv@gmail.com">
+          <span class="c-icon">@</span> saileshtarunv@gmail.com
+        </a>
+
+        <a class="c-link" href="https://github.com/vangipuraputarunsailesh" target="_blank">
+          <span class="c-icon">GH</span> github.com/vangipuraputarunsailesh
+        </a>
+        <a class="c-link" href="https://jobpilot.ai" target="_blank">
+          <span class="c-icon">JP</span> jobpilot.ai
+        </a>
+        <a class="c-link" href="https://www.linkedin.com/in/tarunsailesh" target="_blank">
+          <span class="c-icon">LI</span> linkedin.com/in/tarunsailesh
+        </a>
+      </div>
+    </div>
+    <div class="contact-block contact-quote">
+      <div>
+        <div class="q-mark">"</div>
+        <div class="q-text">It's not about shipping a pipeline — it's about owning the entire data contract: architecture, quality, governance, SLAs, and the intelligence layer on top. That's what I do.</div>
+        <div class="q-attr">— V. Tarun Sailesh · Data & AI Engineer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>V. Tarun Sailesh · Data & AI Engineer · Redmond, WA</span>
+  <span>saileshtarunv@gmail.com</span>
+</footer>
+
+</div><!-- /content -->
+
+<script>
+// ── SMOOTH NAV ──
+function go(id) { document.getElementById(id).scrollIntoView({ behavior:'smooth' }); }
+
+// ── ACTIVE NAV DOTS ──
+const sections = ['hero','about','exp','proj','skills','edu','certs','ai','contact'];
+const dots = document.querySelectorAll('.nav-dot');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const i = sections.indexOf(e.target.id);
+      if (i > -1) { dots.forEach(d=>d.classList.remove('active')); dots[i].classList.add('active'); }
+    }
+  });
+}, { threshold:0.3 });
+sections.forEach(id => { const el=document.getElementById(id); if(el) obs.observe(el); });
+
+// ── REVEAL ON SCROLL ──
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold:0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ── AI Q&A ──
+const qAnswers = {
+  'data architecture': 'I\'ve owned data architecture across two major domains: at Microsoft, I designed the full schema, ingestion, and API data lake layer for a patent intelligence platform processing 4,400+ records. At Unilever, I architected the Logistics Foundation Model on Medallion Architecture unifying 15+ supply chain sources, reducing consolidation latency 40%.',
+  'ai': 'I\'ve built multi-agent systems using LangChain, LangGraph, and Azure OpenAI — including MCP server orchestration at Microsoft, an ATS scoring engine via Claude Sonnet at JobPilot, and a Playwright-based agentic shopping automation. My stack covers everything from embedding pipelines to agent-to-agent tool coordination.',
+  'llm': 'I\'ve built multi-agent systems using LangChain, LangGraph, and Azure OpenAI — including MCP server orchestration at Microsoft, an ATS scoring engine via Claude Sonnet at JobPilot, and a Playwright-based agentic shopping automation.',
+  'governance': 'At Microsoft I designed the security model governing sensitive patent IP data flows across SharePoint, AI agents, and AQX. At Unilever I defined and enforced data quality SLAs across inventory, carrier, and tender datasets using ML-based anomaly detection, reducing SLA breaches 35%.',
+  'different': 'I bridge two worlds — I can own the full data architecture (schemas, SLAs, governance, security) and ship a production AI agent pipeline in the same sprint. At Microsoft I architected data systems and built LLM agents. At Unilever I owned Medallion pipelines for 500GB+ daily. At JobPilot I built an entire AI data product solo.',
+  'certification': 'I hold 5 cloud and data certifications: Microsoft Azure AI Engineer (AI-102), Azure Fabric Data Engineer (DP-700), Azure Developer (AZ-204), Databricks Data Engineer Professional, and AWS Cloud Practitioner. Plus Apache Airflow 3 Fundamentals and Advanced SQL.',
+};
+function ask(q) { document.getElementById('q-input').value = q; submitQ(); }
+function submitQ() {
+  const q = document.getElementById('q-input').value.trim().toLowerCase();
+  if(!q) return;
+  const ans = document.getElementById('ai-ans');
+  ans.style.display = 'block'; ans.textContent = 'Processing...';
+  const key = Object.keys(qAnswers).find(k => q.includes(k));
+  setTimeout(() => {
+    ans.textContent = key ? qAnswers[key] : 'Great question. I bring 4+ years of production data engineering (Databricks, Delta Lake, ADF, PySpark, Synapse) alongside active AI/ML work (LangChain, MCP, Azure OpenAI). I\'ve owned data architecture, SLAs, governance, and security across enterprise scale. Reach out: saileshtarunv@gmail.com.';
+  }, 500);
+}
+</script>
+</body>
+</html>
